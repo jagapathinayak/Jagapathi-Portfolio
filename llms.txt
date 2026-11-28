@@ -9,7 +9,7 @@ Product & Tech CV: https://jagapathinayakbanoth.info/resume-tech.html
 Email: jagapathibanoth6@gmail.com
 Phone: +44 7867 035864
 LinkedIn: https://www.linkedin.com/in/jagapathinayakbanoth
-GitHub: https://github.com/jagapathibanoth6-dotcom
+GitHub: https://github.com/jagapathinayak
 Location: Manchester, United Kingdom
 Languages: English (fluent), Telugu (native), Hindi (fluent)
 
@@ -42,8 +42,8 @@ MBA professional placement with manager-level scope (staff, inventory, finance, 
 - Aspirants Way tech stack: student website, admin dashboard (28+ modules) and tutors dashboard in React + Vite + Material UI; Node.js/Express API with MongoDB, Redis and BullMQ job queues, Socket.io and LiveKit live video, running on Google Cloud Run (Docker) with Google Cloud Storage; web apps on Firebase Hosting; mobile app in Flutter for iOS and Android (rebuilt from an earlier React Native/Expo app); AI via Google Gemini, OpenAI and DeepSeek with provider fallback and cost tracking; passkeys, two-factor auth, Twilio SMS OTP, Amazon SES email, push notifications and Stripe. Run solo: 3 web apps, 2 APIs, 2 Flutter apps; 260 versioned production releases with one-step rollback
 - Aspirants Way Tutors Platform (live, https://www.tutor.aspirantsway.com): used by Aspirants Way tutors for schedule management, online classes, quizzes, test conduct and communication management for student groups
 - Aspirants Way Institute Platform (built, production-ready, not yet deployed): separate multi-tenant platform for coaching-institute management (students with CSV bulk import, batches, auto-ranked quizzes, attendance, study rooms, reporting; React + Material UI dashboard, Node.js/MongoDB/Redis API, and a Flutter student app 'My Institute' with QR-code joining). Seeking partners or investors to fund launch and promotion and run day-to-day operations, with full technical support from Jagapathi as a priority
-- Elevated Goat & Poultry Shed (live 3D/VR model: https://jagapathibanoth6-dotcom.github.io/gaot-shed/): 75 x 50 ft elevated steel shed for ~200 goats with poultry underneath; 37 design versions; full bill of quantities ≈ ₹52.65 lakh; Three.js + WebXR, runs on phone, PC and Meta Quest 3S
-- Future House (live 3D/VR model: https://jagapathibanoth6-dotcom.github.io/Future-house/ ; floor plans and budget: https://jagapathibanoth6-dotcom.github.io/Future-house/plan.html): 36 x 40 ft G+1 home, ~2,556 sq ft, 4 bedrooms, home theatre; electrical and plumbing layouts; budget ≈ ₹61 lakh
+- Elevated Goat & Poultry Shed (live 3D/VR model: https://jagapathinayak.github.io/gaot-shed/): 75 x 50 ft elevated steel shed for ~200 goats with poultry underneath; 37 design versions; full bill of quantities ≈ ₹52.65 lakh; Three.js + WebXR, runs on phone, PC and Meta Quest 3S
+- Future House (live 3D/VR model: https://jagapathinayak.github.io/Future-house/ ; floor plans and budget: https://jagapathinayak.github.io/Future-house/plan.html): 36 x 40 ft G+1 home, ~2,556 sq ft, 4 bedrooms, home theatre; electrical and plumbing layouts; budget ≈ ₹61 lakh
 - Smart Starter & Transformer Gateway (upcoming): two-part connected motor-control system for farms sharing a transformer. Part 1: smart three-phase starter at each motor (ESP32-S3, dual power metering, 5 kV isolation, fail-safe contactor; PCBs routed and checked, prototypes next). Part 2: gateway at the transformer measuring voltage and phase currents, with one SIM internet connection, controlling 5–30 starters by LoRa within ~5 km. Addresses Telangana's automatic-starter problem: the electricity regulator directed removal of farmers' automatic starters because they damage transformers. Smart Starter keeps automatic control but starts motors one by one, switches off automatically on overload or faults, and can report each transformer's live status and load to the power distribution company (DISCOM); control by mobile app and by a remote control with a 5 km range
 
 ## Education
