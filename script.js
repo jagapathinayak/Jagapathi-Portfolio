@@ -40,7 +40,7 @@
 
   /* Site-wide connected dots that link to the cursor */
   const net = document.getElementById('net');
-  if (net && !reduced) {
+  if (false && net) { /* replaced by fx3d.js */
     const ctx = net.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let W = 0, H = 0, pts = [];
@@ -164,7 +164,7 @@
     $$('.sec-title').forEach(t => animEls.push(t));
     const animObs = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { const t = e.target; t.classList.add('in'); animObs.unobserve(t); setTimeout(() => t.classList.add('done'), 1600); }
-    }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    }), { threshold: .01, rootMargin: '0px 0px -40px 0px' });
     animEls.forEach(el => animObs.observe(el));
     // No blanket timeout: each card animates only when scrolled into view (IntersectionObserver).
     window.addEventListener('beforeprint', () => animEls.forEach(el => el.classList.add('in')));
