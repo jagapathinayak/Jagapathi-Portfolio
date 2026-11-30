@@ -117,7 +117,7 @@ function start() {
   hero.add(hHalo, crystal, core, coreLight, ring1, ring2);
   const sats = [];
   for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 16), i % 2 ? M.chrome : coreMat); hero.add(s); sats.push({ s, r: i % 2 ? 2.45 : 2.05, ring: i % 2 ? ring2 : ring1, a: i * 1.05 }); }
-  bg.add(hero);
+  // hero now lives in its own interactive scene (builders.hero)
   const heroBase = { x: 0, y: 0, z: 0 };
   const placeHero = () => {
     if (small) { hero.scale.setScalar(0.55); heroBase.z = -6; heroBase.x = halfW(-6) * 0.62; heroBase.y = 3.3; }
@@ -133,6 +133,53 @@ function start() {
   /* =================== SECTION SCENES =================== */
   // each builder returns { scene, camera, update(t, st), picks: [{ obj, title, text, act }] }
   const builders = {
+
+    /* Hero — glass core with your headline data orbiting it as moons */
+    hero() {
+      const FIT = 8.2;
+      const s = new THREE.Scene(); lights(s, 0x4ade9b, 0x60a5fa);
+      const g = new THREE.Group(); s.add(g); s.add(gridFloor(0x4ade9b, 30, -2.6, .22));
+      const cMat = glassMat();
+      const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 0), cMat);
+      const cg = glow(0x4ade9b); const cc = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 2), cg);
+      const cl = new THREE.PointLight(0x4ade9b, 22, 9, 2);
+      const hh = halo(0x4ade9b, 6.5, .55); hh.position.z = -1.2;
+      const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.04, 24, 200), M.chrome); r1.rotation.x = 1.25;
+      const r2 = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.025, 16, 200), M.chrome); r2.rotation.x = 1.45; r2.rotation.y = 0.35;
+      g.add(hh, cr, cc, cl, r1, r2);
+      const data = [
+        ['0', 'safety incidents', 0x4ade9b, 'Zero safety incidents across Amazon DXM2 and MAN1.', '#experience', r1, 0.0],
+        ['1,280', 'aspirants', 0xf472b6, 'Active aspirants on Aspirants Way, the exam-prep platform I founded and built.', '#projects', r2, 0.0],
+        ['+20%', 'sales', 0x2dd4bf, 'Sales increase on my General Manager placement, from market research and a new menu.', '#achievements', r1, 2.1],
+        ['71,972', 'questions', 0xa78bfa, 'Practice questions across 37 exams, in English, Hindi and Telugu.', '#projects', r2, 2.1],
+        ['−15%', 'operating cost', 0x38bdf8, 'Operating cost cut through process improvements (Lean, Just-in-Time, 5S).', '#achievements', r1, 4.2],
+        ['AI', 'pipelines', 0xfbbf24, 'Gemini, OpenAI and DeepSeek pipelines running daily current affairs with accuracy and compliance checks.', '#skills', r2, 4.2]];
+      const picks = [], moons = [];
+      data.forEach(([v, n, c, text, target, ring, a0]) => {
+        const m = new THREE.Group();
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 40, 28), glossy(c)); m.add(ball);
+        const hl = halo(c, 1.1, .45); m.add(hl);
+        const l = label(`${v} ${n}`, { h: 0.24, border: hex(c) }); l.position.y = 0.42; m.add(l);
+        g.add(m);
+        moons.push({ m, ring, a: a0, r: ring === r1 ? 2.0 : 2.9 });
+        picks.push({ obj: m, title: `${v} ${n}`, text: text + ' Click to see more.', act: go(target) });
+      });
+      picks.push({ obj: cr, title: 'Jagapathi Nayak Banoth', text: 'Operations leader, product founder and AI-first builder in Manchester. Click to read my summary.', act: go('#summary') });
+      let spin = 0, dragX = null;
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 80); camera.position.set(0, 0.4, 10.5); camera.lookAt(0, 0, 0);
+      return { scene: s, camera, picks, fit: FIT,
+        onDown(e) { dragX = e.clientX; }, onMove(e) { if (dragX !== null) { spin += (e.clientX - dragX) * 0.01; dragX = e.clientX; } }, onUp() { dragX = null; },
+        update(t, st) {
+          spin *= 0.94;
+          cr.rotation.y += 0.004 + spin * 0.05; cr.rotation.x += 0.002; cc.scale.setScalar(1 + Math.sin(t * 2) * 0.07); hh.material.opacity = .45 + Math.sin(t * 2) * .1;
+          r1.rotation.z += 0.0025; r2.rotation.z -= 0.0018;
+          for (const o of moons) {
+            if (st.hoverObj !== o.m) o.a += (st.dt || .016) * (o.ring === r1 ? 0.35 : 0.22);
+            o.m.position.set(Math.cos(o.a) * o.r, Math.sin(o.a) * o.r, 0).applyEuler(o.ring.rotation);
+          }
+          g.rotation.y = mouse.x * 0.3; g.rotation.x = mouse.y * 0.15; g.position.y = Math.sin(t * 0.8) * 0.1;
+        } };
+    },
 
     /* 01 Summary — three interlocking rings: Operations · Product · AI */
     summary() {
@@ -450,6 +497,7 @@ function start() {
     st.el.addEventListener('pointermove', e => setHover(st, pickAt(st, e), e));
     st.el.addEventListener('pointerleave', () => setHover(st, null));
     st.el.addEventListener('click', e => { const p = pickAt(st, e); if (p) { setHover(st, null); p.act(); } });
+    if (st.onDown) { st.el.addEventListener('pointerdown', e => st.onDown(e)); addEventListener('pointermove', e => st.onMove(e), { passive: true }); addEventListener('pointerup', () => st.onUp()); }
   });
   addEventListener('scroll', () => tip.classList.remove('on'), { passive: true });
 
@@ -468,7 +516,7 @@ function start() {
 
   /* ---------- per-section colour worlds, painted behind everything ---------- */
   const THEMES = {
-    summary: ['#07301f', '#020d09', '#4ade9b', 0], achievements: ['#04303a', '#020e12', '#2dd4bf', 1],
+    top: ['#0b3a2c', '#020a08', '#4ade9b', 1], summary: ['#07301f', '#020d09', '#4ade9b', 0], achievements: ['#04303a', '#020e12', '#2dd4bf', 1],
     experience: ['#0e1d33', '#050a14', '#f5b301', 0.6], projects: ['#1d1142', '#08051a', '#a78bfa', 0],
     skills: ['#2e2006', '#0e0902', '#fbbf24', 1], education: ['#330c27', '#10030c', '#f472b6', 0],
     training: ['#052a40', '#020f18', '#38bdf8', 1], contact: ['#0e1340', '#03051a', '#818cf8', 0],
@@ -488,7 +536,7 @@ function start() {
   bandMat.toneMapped = false;
   const bandScene = new THREE.Scene(); const bandQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bandMat); bandQuad.frustumCulled = false; bandScene.add(bandQuad);
   const bandCam = new THREE.Camera();
-  const themed = $$('.sec').filter(s => THEMES[s.id]).map(el => ({ el, th: THEMES[el.id] }));
+  const themed = $$('.hero, .sec').filter(s => THEMES[s.id]).map(el => ({ el, th: THEMES[el.id] }));
   const paintBands = (W, H) => {
     for (const { el, th } of themed) {
       const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue;

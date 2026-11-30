@@ -746,3 +746,18 @@ html:not(.themed) #training{background:linear-gradient(#052a40,#020f18)}html:not
   .sh-hint{font-size:12px}
 }
 @media print{.tip3d,.sh-hint{display:none!important}.sec-hero{min-height:0;display:block}}
+/* ===================== HERO: immersive interactive 3D ===================== */
+.hero{position:relative}
+.hero-stage{position:absolute!important;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);height:auto;border-radius:0;background:none;box-shadow:none;z-index:0;touch-action:pan-y}
+.hero-stage::after{display:none}
+.hero .hero-in,.hero .hero-stats{position:relative;z-index:1}
+.webgl-on .hero .hero-in,.webgl-on .hero .hero-stats{pointer-events:none}
+.webgl-on .hero .hero-in a,.webgl-on .hero .hero-in button,.webgl-on .hero .hero-stats *{pointer-events:auto}
+.hero-hint{margin-top:22px;pointer-events:none}
+html:not(.webgl-on) .hero-hint{display:none}
+@media(min-width:901px){.webgl-on #console{opacity:0;visibility:hidden}.webgl-on .hx-bg,.webgl-on .hx-grid{opacity:0}}
+@media(max-width:900px){
+  .hero-stage{position:relative!important;left:auto;transform:none;width:100vw;margin-left:calc(50% - 50vw);height:340px;top:auto;bottom:auto}
+  html:not(.webgl-on) .hero-stage{display:none}
+}
+@media print{.hero-stage{display:none!important}}
