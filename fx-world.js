@@ -148,23 +148,23 @@ function start() {
       const r2 = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.025, 16, 200), M.chrome); r2.rotation.x = 1.45; r2.rotation.y = 0.35;
       g.add(hh, cr, cc, cl, r1, r2);
       const data = [
-        ['0', 'safety incidents', 0x4ade9b, 'Zero safety incidents across Amazon DXM2 and MAN1.', '#experience', r1, 0.0],
-        ['1,280', 'aspirants', 0xf472b6, 'Active aspirants on Aspirants Way, the exam-prep platform I founded and built.', '#projects', r2, 0.0],
-        ['+20%', 'sales', 0x2dd4bf, 'Sales increase on my General Manager placement, from market research and a new menu.', '#achievements', r1, 2.1],
-        ['71,972', 'questions', 0xa78bfa, 'Practice questions across 37 exams, in English, Hindi and Telugu.', '#projects', r2, 2.1],
-        ['−15%', 'operating cost', 0x38bdf8, 'Operating cost cut through process improvements (Lean, Just-in-Time, 5S).', '#achievements', r1, 4.2],
-        ['AI', 'pipelines', 0xfbbf24, 'Gemini, OpenAI and DeepSeek pipelines running daily current affairs with accuracy and compliance checks.', '#skills', r2, 4.2]];
+        ['AI exam platform', '1,280 users', 0x4ade9b, 'Old problem: costly, English-only exam prep. I built Aspirants Way, a free AI-powered platform on web, Android and iOS in three languages.', '#achievements .inno:nth-of-type(1)', r1, 0.0],
+        ['AI news checks', 'daily', 0xfbbf24, 'Old problem: current affairs full of errors and opinion. My AI pipeline verifies and filters them every day before publishing.', '#achievements .inno:nth-of-type(2)', r2, 0.0],
+        ['Smart Starter', 'IoT', 0x38bdf8, 'Old problem: village transformers overloaded by motors starting together. My starter and gateway start them one by one.', '#achievements .inno:nth-of-type(3)', r1, 2.1],
+        ['3D/VR planning', 'build right', 0xa78bfa, 'Old problem: buildings planned on paper, mistakes found after spending. I plan in true-scale 3D/VR with full costing first.', '#achievements .inno:nth-of-type(4)', r2, 2.1],
+        ['+20% sales', 'data-led', 0x2dd4bf, 'Old problem: a restaurant run on gut feel. A data-led turnaround on my GM placement: +20% sales, −15% time, −15% cost.', '#achievements .inno:nth-of-type(5)', r1, 4.2],
+        ['7 apps', '260 releases', 0xf472b6, 'I lead by building: 3 web apps, 2 APIs and 2 mobile apps designed, built and run solo, with 260 versioned releases.', '#summary .lead-style', r2, 4.2]];
       const picks = [], moons = [];
       data.forEach(([v, n, c, text, target, ring, a0]) => {
         const m = new THREE.Group();
         const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 40, 28), glossy(c)); m.add(ball);
         const hl = halo(c, 1.1, .45); m.add(hl);
-        const l = label(`${v} ${n}`, { h: 0.24, border: hex(c) }); l.position.y = 0.42; m.add(l);
+        const l = label(v, { h: 0.26, border: hex(c) }); l.position.y = 0.44; m.add(l);
         g.add(m);
         moons.push({ m, ring, a: a0, r: ring === r1 ? 2.0 : 2.9 });
-        picks.push({ obj: m, title: `${v} ${n}`, text: text + ' Click to see more.', act: go(target) });
+        picks.push({ obj: m, title: `${v} · ${n}`, text: text + ' Click to see the story.', act: go(target) });
       });
-      picks.push({ obj: cr, title: 'Jagapathi Nayak Banoth', text: 'Operations leader, product founder and AI-first builder in Manchester. Click to read my summary.', act: go('#summary') });
+      picks.push({ obj: cr, title: 'Jagapathi Nayak Banoth', text: 'Tech-led operations manager, product founder and AI-first innovator in Manchester. Click to see how I lead.', act: go('#summary') });
       let spin = 0, dragX = null;
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 80); camera.position.set(0, 0.4, 10.5); camera.lookAt(0, 0, 0);
       return { scene: s, camera, picks, fit: FIT,
@@ -187,9 +187,9 @@ function start() {
       const s = new THREE.Scene(); lights(s, 0x4ade9b, 0xa78bfa);
       const g = new THREE.Group(); s.add(g); s.add(gridFloor(0x4ade9b, 20, -2.2, .18));
       const defs = [
-        ['Operations', 0x4ade9b, [-0.62, -0.36, 0], [0.4, 0.2, 0], 'Amazon fulfilment (DXM2, MAN1) and a General Manager placement. Click to see my experience.', '#experience'],
-        ['Product', 0x60a5fa, [0.62, -0.36, 0], [-0.4, -0.3, 0.3], 'Aspirants Way: web, Android and iOS, 1,280 active aspirants. Click to see my projects.', '#projects'],
-        ['AI', 0xa78bfa, [0, 0.62, 0], [0.9, 0, -0.2], 'Gemini, OpenAI and DeepSeek pipelines in production. Click to see my skills.', '#skills']];
+        ['Operations', 0x4ade9b, [-0.62, -0.36, 0], [0.4, 0.2, 0], 'I run real operations: Amazon fulfilment and a General Manager placement, managed with KPIs and Lean. Click to see my experience.', '#experience'],
+        ['Product', 0x60a5fa, [0.62, -0.36, 0], [-0.4, -0.3, 0.3], 'I turn problems into products: Aspirants Way, Smart Starter and 3D/VR planning. Click to see the innovations.', '#achievements'],
+        ['AI', 0xa78bfa, [0, 0.62, 0], [0.9, 0, -0.2], 'I automate the repetitive with AI: Gemini, OpenAI and DeepSeek pipelines in production. Click to see my skills.', '#skills']];
       const picks = [];
       const rings = defs.map(([name, c, p, r, text, target]) => {
         const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.14, 40, 160), metalC(c));
@@ -210,8 +210,8 @@ function start() {
       const g = new THREE.Group(); s.add(g); g.add(gridFloor(0x2dd4bf, 14, 0, .4));
       const base = box(8.6, 0.1, 2.0, M.dark); base.position.y = -0.05; g.add(base);
       const kpis = $$('#achievements .kpi');
-      const data = [['0', 'incidents', 0.22, 0x4ade9b], ['+20%', 'sales', 1.7, 0x2dd4bf], ['−15%', 'order time', 1.3, 0x22d3ee], ['−15%', 'op. cost', 1.3, 0x38bdf8],
-        ['£20k+', 'suppliers', 1.55, 0x60a5fa], ['4', 'functions', 1.0, 0x818cf8], ['71,972', 'questions', 2.9, 0xa78bfa], ['1,280', 'aspirants', 2.4, 0xf472b6]];
+      const data = [['1,280', 'users', 2.4, 0x4ade9b], ['71,972', 'questions', 2.9, 0x2dd4bf], ['260', 'releases', 2.0, 0x22d3ee], ['7', 'apps', 1.4, 0x38bdf8],
+        ['+20%', 'sales', 1.7, 0x60a5fa], ['−15%', 'order time', 1.3, 0x818cf8], ['−15%', 'op. cost', 1.3, 0xa78bfa], ['£20k+', 'suppliers', 1.55, 0xf472b6]];
       const picks = [];
       const bars = data.map(([v, n, h, c], i) => {
         const x = -3.6 + i * 1.03;

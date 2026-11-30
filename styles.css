@@ -761,3 +761,28 @@ html:not(.webgl-on) .hero-hint{display:none}
   html:not(.webgl-on) .hero-stage{display:none}
 }
 @media print{.hero-stage{display:none!important}}
+/* ===================== HOW I LEAD + INNOVATION STORIES ===================== */
+.lead-style{margin:28px 0 26px}
+.lead-style>h3{font-size:clamp(20px,2vw,26px);margin:0 0 14px;color:#fff}
+.ls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px}
+.ls{position:relative;padding:20px 18px 18px;border-radius:18px;background:rgba(7,15,13,.72);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.ls::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,rgb(var(--sa,74,222,155)),transparent)}
+.ls-n{font:800 13px/1 var(--head,inherit);color:rgb(var(--sa,74,222,155));letter-spacing:.1em}
+.ls h4{margin:8px 0 8px;font-size:17px;color:#fff}
+.ls p{margin:0;color:#b9c8c3;font-size:14px;line-height:1.5}
+.ls .ls-proof{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.12);color:#e9f3ef;font-size:12.5px;font-weight:600}
+.innos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:0 0 30px}
+.inno{position:relative;padding:22px 22px 18px;border-radius:20px;background:rgba(7,15,13,.75);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.inno::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--sa,45,212,191),.22),transparent)}
+.inno-tag{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--sa,45,212,191))}
+.inno h3{margin:0 0 14px;font-size:19px;line-height:1.25;color:#fff}
+.inno dl{margin:0;display:grid;gap:10px}
+.inno dl>div{position:relative;padding:10px 12px 10px 14px;border-radius:12px;background:rgba(255,255,255,.035)}
+.inno dl>div::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px}
+.io-old::before{background:#f87171}.io-built::before{background:#60a5fa}.io-impact::before{background:#4ade9b}
+.inno dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.io-old dt{color:#fca5a5}.io-built dt{color:#93c5fd}.io-impact dt{color:#86efac}
+.inno dd{margin:0;color:#cfdcd7;font-size:14px;line-height:1.5}
+.inno dd b{color:#fff}
+.inno-stack{margin:12px 0 0;font-size:12px;color:#8fa39d}
+@media print{.inno,.ls{break-inside:avoid;background:none;border:1px solid #ccc}.inno dd,.ls p{color:#222}.inno h3,.ls h4{color:#000}}
