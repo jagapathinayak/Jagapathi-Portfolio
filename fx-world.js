@@ -136,7 +136,7 @@ function start() {
 
     /* Hero — glass core with your headline data orbiting it as moons */
     hero() {
-      const FIT = 8.2;
+      const FIT = 9.2;
       const s = new THREE.Scene(); lights(s, 0x4ade9b, 0x60a5fa);
       const g = new THREE.Group(); s.add(g); s.add(gridFloor(0x4ade9b, 30, -2.6, .22));
       const cMat = glassMat();
@@ -144,9 +144,41 @@ function start() {
       const cg = glow(0x4ade9b); const cc = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 2), cg);
       const cl = new THREE.PointLight(0x4ade9b, 22, 9, 2);
       const hh = halo(0x4ade9b, 6.5, .55); hh.position.z = -1.2;
-      const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.04, 24, 200), M.chrome); r1.rotation.x = 1.25;
-      const r2 = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.025, 16, 200), M.chrome); r2.rotation.x = 1.45; r2.rotation.y = 0.35;
-      g.add(hh, cr, cc, cl, r1, r2);
+      const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.035, 24, 220), M.chrome); r1.rotation.x = 1.42;
+      const r2 = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.022, 16, 220), M.chrome); r2.rotation.x = 1.5; r2.rotation.y = 0.28;
+      hh.position.z = -0.8; hh.scale.set(8.5, 8.5, 1);
+      g.add(hh, r1, r2);
+      /* your portrait, rebuilt from thousands of 3D tiles */
+      const portrait = new THREE.Group(); g.add(portrait);
+      const N = small ? 76 : 120, SIZE = 4.3, cell = SIZE / N;
+      const tile = new THREE.BoxGeometry(cell * .86, cell * .86, cell * .86);
+      const pmat = new THREE.MeshStandardMaterial({ roughness: .5, metalness: .05, envMapIntensity: 1.1 });
+      let inst = null; const P = []; const dummy = new THREE.Object3D();
+      const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), pray = new THREE.Raycaster(), pv = new THREE.Vector2(), hit = new THREE.Vector3();
+      let ptr = null, born = null;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'); x.drawImage(img, 0, 0, N, N);
+        const d = x.getImageData(0, 0, N, N).data, pts = [];
+        for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+          const u = (i + .5) / N - .5, v = (j + .5) / N - .5, rr = Math.hypot(u, v);
+          if (rr > .485) continue;
+          const k = (j * N + i) * 4, r = d[k] / 255, gg = d[k + 1] / 255, b = d[k + 2] / 255;
+          pts.push([u, v, r, gg, b, .2126 * r + .7152 * gg + .0722 * b, rr, Math.atan2(v, u)]);
+        }
+        inst = new THREE.InstancedMesh(tile, pmat, pts.length);
+        const col = new THREE.Color();
+        pts.forEach((p, n) => {
+          col.setRGB(p[2], p[3], p[4], THREE.SRGBColorSpace); inst.setColorAt(n, col);
+          // start on an organised swirl: each tile begins on a spiral arm matching its angle
+          const arm = p[7] + p[6] * 9, rad = 3.2 + p[6] * 7;
+          P.push({ tx: p[0] * SIZE, ty: -p[1] * SIZE, tz: p[5] * 0.4, sx: Math.cos(arm) * rad, sy: Math.sin(arm) * rad * .55, sz: -4 - p[6] * 6,
+            delay: p[6] * 2.4 + rand(0, .2), dist: p[6], rx: rand(-4, 4), ry: rand(-4, 4) });
+        });
+        inst.instanceColor.needsUpdate = true; inst.frustumCulled = false; born = null;
+        portrait.add(inst);
+      };
+      img.src = 'me-3d.jpg?v=1';
       const data = [
         ['AI exam platform', '1,280 users', 0x4ade9b, 'Old problem: costly, English-only exam prep. I built Aspirants Way, a free AI-powered platform on web, Android and iOS in three languages.', '#achievements .inno:nth-of-type(1)', r1, 0.0],
         ['AI news checks', 'daily', 0xfbbf24, 'Old problem: current affairs full of errors and opinion. My AI pipeline verifies and filters them every day before publishing.', '#achievements .inno:nth-of-type(2)', r2, 0.0],
@@ -161,14 +193,14 @@ function start() {
         const hl = halo(c, 1.1, .45); m.add(hl);
         const l = label(v, { h: 0.26, border: hex(c) }); l.position.y = 0.44; m.add(l);
         g.add(m);
-        moons.push({ m, ring, a: a0, r: ring === r1 ? 2.0 : 2.9 });
+        moons.push({ m, ring, a: a0, r: ring === r1 ? 2.75 : 3.45 });
         picks.push({ obj: m, title: `${v} · ${n}`, text: text + ' Click to see the story.', act: go(target) });
       });
-      picks.push({ obj: cr, title: 'Jagapathi Nayak Banoth', text: 'Tech-led operations manager, product founder and AI-first innovator in Manchester. Click to see how I lead.', act: go('#summary') });
+      picks.push({ obj: portrait, title: 'Jagapathi Nayak Banoth', text: 'Tech-led operations manager, product founder and AI-first innovator in Manchester. Click to see how I lead.', act: go('#summary') });
       let spin = 0, dragX = null;
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 80); camera.position.set(0, 0.4, 10.5); camera.lookAt(0, 0, 0);
       return { scene: s, camera, picks, fit: FIT,
-        onDown(e) { dragX = e.clientX; }, onMove(e) { if (dragX !== null) { spin += (e.clientX - dragX) * 0.01; dragX = e.clientX; } }, onUp() { dragX = null; },
+        onDown(e) { dragX = e.clientX; }, onMove(e) { ptr = e; if (dragX !== null) { spin += (e.clientX - dragX) * 0.01; dragX = e.clientX; } }, onUp() { dragX = null; },
         update(t, st) {
           spin *= 0.94;
           cr.rotation.y += 0.004 + spin * 0.05; cr.rotation.x += 0.002; cc.scale.setScalar(1 + Math.sin(t * 2) * 0.07); hh.material.opacity = .45 + Math.sin(t * 2) * .1;
@@ -177,7 +209,27 @@ function start() {
             if (st.hoverObj !== o.m) o.a += (st.dt || .016) * (o.ring === r1 ? 0.35 : 0.22);
             o.m.position.set(Math.cos(o.a) * o.r, Math.sin(o.a) * o.r, 0).applyEuler(o.ring.rotation);
           }
-          g.rotation.y = mouse.x * 0.3; g.rotation.x = mouse.y * 0.15; g.position.y = Math.sin(t * 0.8) * 0.1;
+          g.rotation.y = mouse.x * 0.3 + spin * 0.2; g.rotation.x = mouse.y * 0.15; g.position.y = Math.sin(t * 0.8) * 0.1;
+          if (inst) {
+            // where the cursor touches the portrait, in the portrait's own space
+            let lx = 99, ly = 99;
+            if (ptr) { const r = st.el.getBoundingClientRect(); if (ptr.clientX >= r.left && ptr.clientX <= r.right && ptr.clientY >= r.top && ptr.clientY <= r.bottom) {
+              pv.set((ptr.clientX - r.left) / r.width * 2 - 1, -((ptr.clientY - r.top) / r.height) * 2 + 1); pray.setFromCamera(pv, camera);
+              portrait.updateMatrixWorld(); const inv = portrait.matrixWorld.clone().invert(); const ro = pray.ray.clone().applyMatrix4(inv);
+              if (ro.intersectPlane(plane, hit)) { lx = hit.x; ly = hit.y; } } }
+            if (born === null) born = t + 0.3;                      // start the fly-in once the photo is ready
+            const t0 = born;
+            for (let n = 0; n < P.length; n++) {
+              const q = P[n], k = ease((t - t0 - q.delay) / 1.6), ik = 1 - k;
+              const dx = q.tx - lx, dy = q.ty - ly, push = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 0.75);
+              const wave = Math.sin(t * 1.8 - q.dist * 16) * 0.035 * k;
+              dummy.position.set(q.sx * ik + q.tx * k + dx * push * 0.25, q.sy * ik + q.ty * k + dy * push * 0.25, q.sz * ik + (q.tz + wave + push * push * 0.9) * k);
+              dummy.rotation.set(q.rx * ik + push * 1.2, q.ry * ik + push * 0.8, 0);
+              dummy.scale.setScalar(0.35 + 0.65 * k);
+              dummy.updateMatrix(); inst.setMatrixAt(n, dummy.matrix);
+            }
+            inst.instanceMatrix.needsUpdate = true;
+          }
         } };
     },
 
