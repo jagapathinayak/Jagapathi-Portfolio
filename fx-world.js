@@ -146,11 +146,11 @@ function start() {
       const hh = halo(0x4ade9b, 6.5, .55); hh.position.z = -1.2;
       const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.035, 24, 220), M.chrome); r1.rotation.x = 1.42;
       const r2 = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.022, 16, 220), M.chrome); r2.rotation.x = 1.5; r2.rotation.y = 0.28;
-      hh.position.z = -0.8; hh.scale.set(8.5, 8.5, 1);
-      g.add(hh, r1, r2);
+      hh.position.z = -1.5; hh.scale.set(13, 13, 1);
+      g.add(hh);                                              // portrait is the whole background now; rings/moons removed
       /* your portrait, rebuilt from thousands of 3D tiles */
       const portrait = new THREE.Group(); g.add(portrait);
-      const N = small ? 76 : 120, SIZE = 4.3, cell = SIZE / N;
+      const N = small ? 96 : 140, SIZE = 7.0, cell = SIZE / N;
       const tile = new THREE.BoxGeometry(cell * .86, cell * .86, cell * .86);
       const pmat = new THREE.MeshStandardMaterial({ roughness: .5, metalness: .05, envMapIntensity: 1.1 });
       let inst = null; const P = []; const dummy = new THREE.Object3D();
@@ -171,8 +171,8 @@ function start() {
         pts.forEach((p, n) => {
           col.setRGB(p[2], p[3], p[4], THREE.SRGBColorSpace); inst.setColorAt(n, col);
           // start on an organised swirl: each tile begins on a spiral arm matching its angle
-          const arm = p[7] + p[6] * 9, rad = 3.2 + p[6] * 7;
-          P.push({ tx: p[0] * SIZE, ty: -p[1] * SIZE, tz: p[5] * 0.4, sx: Math.cos(arm) * rad, sy: Math.sin(arm) * rad * .55, sz: -4 - p[6] * 6,
+          const arm = p[7] + p[6] * 9, rad = 5 + p[6] * 10;
+          P.push({ tx: p[0] * SIZE, ty: -p[1] * SIZE, tz: p[5] * 0.6, sx: Math.cos(arm) * rad, sy: Math.sin(arm) * rad * .55, sz: -4 - p[6] * 6,
             delay: p[6] * 2.4 + rand(0, .2), dist: p[6], rx: rand(-4, 4), ry: rand(-4, 4) });
         });
         inst.instanceColor.needsUpdate = true; inst.frustumCulled = false; born = null;
@@ -192,14 +192,12 @@ function start() {
         const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 40, 28), glossy(c)); m.add(ball);
         const hl = halo(c, 1.1, .45); m.add(hl);
         const l = label(v, { h: 0.26, border: hex(c) }); l.position.y = 0.44; m.add(l);
-        g.add(m);
-        moons.push({ m, ring, a: a0, r: ring === r1 ? 2.75 : 3.45 });
-        picks.push({ obj: m, title: `${v} · ${n}`, text: text + ' Click to see the story.', act: go(target) });
+        moons.push({ m, ring, a: a0, r: ring === r1 ? 2.75 : 3.45 });   // kept for reference, not shown
       });
       picks.push({ obj: portrait, title: 'Jagapathi Nayak Banoth', text: 'Tech-led operations manager, product founder and AI-first innovator in Manchester. Click to see how I lead.', act: go('#summary') });
       let spin = 0, dragX = null;
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 80); camera.position.set(0, 0.4, 10.5); camera.lookAt(0, 0, 0);
-      return { scene: s, camera, picks, fit: FIT,
+      return { scene: s, camera, picks, fit: FIT, fixedZoom: true,
         onDown(e) { dragX = e.clientX; }, onMove(e) { ptr = e; if (dragX !== null) { spin += (e.clientX - dragX) * 0.01; dragX = e.clientX; } }, onUp() { dragX = null; },
         update(t, st) {
           spin *= 0.94;
@@ -209,7 +207,7 @@ function start() {
             if (st.hoverObj !== o.m) o.a += (st.dt || .016) * (o.ring === r1 ? 0.35 : 0.22);
             o.m.position.set(Math.cos(o.a) * o.r, Math.sin(o.a) * o.r, 0).applyEuler(o.ring.rotation);
           }
-          g.rotation.y = mouse.x * 0.3 + spin * 0.2; g.rotation.x = mouse.y * 0.15; g.position.y = Math.sin(t * 0.8) * 0.1;
+          g.rotation.y = mouse.x * 0.12 + spin * 0.2; g.rotation.x = mouse.y * 0.06; g.position.y = 0;
           if (inst) {
             // where the cursor touches the portrait, in the portrait's own space
             let lx = 99, ly = 99;
@@ -221,7 +219,7 @@ function start() {
             const t0 = born;
             for (let n = 0; n < P.length; n++) {
               const q = P[n], k = ease((t - t0 - q.delay) / 1.6), ik = 1 - k;
-              const dx = q.tx - lx, dy = q.ty - ly, push = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 0.75);
+              const dx = q.tx - lx, dy = q.ty - ly, push = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 1.1);
               const wave = Math.sin(t * 1.8 - q.dist * 16) * 0.035 * k;
               dummy.position.set(q.sx * ik + q.tx * k + dx * push * 0.25, q.sy * ik + q.ty * k + dy * push * 0.25, q.sz * ik + (q.tz + wave + push * push * 0.9) * k);
               dummy.rotation.set(q.rx * ik + push * 1.2, q.ry * ik + push * 0.8, 0);
@@ -648,6 +646,7 @@ function start() {
       // zoom so the model's width fits the free side of the section (desktop) or the full width (phone)
       const visW = 2 * cm.position.length() * TAN * cm.aspect, avail = wide ? 0.5 : 0.94;
       cm.zoom = Math.min(wide ? 1.1 : 1, visW * avail / (st.fit || 6));
+      if (st.fixedZoom) { if (wide) cm.zoom = 1.0; else { cm.zoom = cm.aspect * 0.95; cm.setViewOffset(r.width, r.height, 0, r.height / 2 - r.width * 0.58, r.width, r.height); } }
       cm.updateProjectionMatrix();
       st.dt = dt; st.update(t, st);
       renderer.render(st.scene, cm);

@@ -786,3 +786,12 @@ html:not(.webgl-on) .hero-hint{display:none}
 .inno dd b{color:#fff}
 .inno-stack{margin:12px 0 0;font-size:12px;color:#8fa39d}
 @media print{.inno,.ls{break-inside:avoid;background:none;border:1px solid #ccc}.inno dd,.ls p{color:#222}.inno h3,.ls h4{color:#000}}
+/* ===== Hero: tile portrait as the full background, content on top ===== */
+.webgl-on .hero-stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(2,10,8,.95) 0%,rgba(2,10,8,.88) 34%,rgba(2,10,8,.45) 54%,rgba(2,10,8,0) 68%),
+             linear-gradient(0deg,rgba(2,10,8,.9) 0%,rgba(2,10,8,0) 26%)}
+@media(max-width:900px){
+  .hero-stage{position:absolute!important;inset:0!important;left:50%!important;width:100vw;height:auto!important;margin:0!important;transform:translateX(-50%)!important}
+  .webgl-on .hero-stage::before{background:linear-gradient(180deg,rgba(2,10,8,0) 0px,rgba(2,10,8,0) 250px,rgba(2,10,8,.75) 400px,rgba(2,10,8,.95) 520px)}
+  .webgl-on .hero .hero-copy{padding-top:min(88vw,360px)}
+}
